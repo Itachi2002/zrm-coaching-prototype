@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import { navLinks } from '../content'
+import { navLinks, pageUrl } from '../content'
 import Wordmark from './Wordmark'
 
 function MenuIcon() {
@@ -18,14 +18,14 @@ function CloseIcon() {
   )
 }
 
-export default function Header() {
+export default function Header({ page = 'home' }) {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [active, setActive] = useState('')
   const buttonRef = useRef(null)
   const menuRef = useRef(null)
   const menuId = useId()
-  const solid = scrolled || open
+  const solid = page !== 'home' || scrolled || open
   const tone = solid ? 'dark' : 'light'
 
   useEffect(() => {
@@ -87,7 +87,7 @@ export default function Header() {
   }
 
   const linkClass = (id) => {
-    const current = active === id
+    const current = page === id
     return [
       'relative py-2 text-sm tracking-wide transition-opacity hover:opacity-100',
       current ? 'opacity-100' : 'opacity-80',
@@ -112,7 +112,7 @@ export default function Header() {
         }`}
       >
         <div className="wrap flex h-16 items-center justify-between gap-4 sm:h-[4.5rem]">
-          <a href="#top" className="rounded-sm" onClick={closeAndGo}>
+          <a href={pageUrl()} className="rounded-sm" onClick={closeAndGo}>
             <Wordmark tone={tone} />
           </a>
 
@@ -121,14 +121,14 @@ export default function Header() {
               <a
                 key={link.id}
                 href={link.href}
-                aria-current={active === link.id ? 'location' : undefined}
+                aria-current={page === link.id ? 'page' : undefined}
                 className={linkClass(link.id)}
               >
                 {link.label}
               </a>
             ))}
-            <a href="#start" className={solid ? 'btn btn-dark !min-h-11 px-4' : 'btn btn-light !min-h-11 px-4'}>
-              Start your journey
+            <a href={pageUrl('enquire/')} className={solid ? 'btn btn-dark !min-h-11 px-4' : 'btn btn-light !min-h-11 px-4'}>
+              Explore coaching
             </a>
           </nav>
 
@@ -158,15 +158,15 @@ export default function Header() {
               <a
                 key={link.id}
                 href={link.href}
-                aria-current={active === link.id ? 'location' : undefined}
+                aria-current={page === link.id ? 'page' : undefined}
                 className="border-b border-chocolate/10 py-4 font-serif text-3xl tracking-tight"
                 onClick={closeAndGo}
               >
                 {link.label}
               </a>
             ))}
-            <a href="#start" className="btn btn-dark mt-6" onClick={closeAndGo}>
-              Start your journey
+            <a href={pageUrl('enquire/')} className="btn btn-dark mt-6" onClick={closeAndGo}>
+              Explore coaching
             </a>
           </div>
         </nav>

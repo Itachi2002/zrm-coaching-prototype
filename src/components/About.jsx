@@ -1,4 +1,4 @@
-import zoePortrait from '../assets/zoe-robin-may.jpg'
+import zoePortrait from '../assets/zoe-robin-may.webp'
 import { biographyPlaceholders, philosophy } from '../content'
 
 export default function About() {
@@ -11,7 +11,7 @@ export default function About() {
             alt="Zoe Robin May, founder of ZRM Coaching, in a warm studio portrait."
             width="1024"
             height="576"
-            className="aspect-[4/5] w-full rounded-[2rem] object-cover object-[72%_22%] shadow-[0_24px_50px_rgb(36_24_18_/_0.12)]"
+            loading="lazy" className="aspect-[4/5] w-full rounded-[2rem] object-cover object-[72%_22%] shadow-[0_24px_50px_rgb(36_24_18_/_0.12)]"
           />
           <figcaption className="mt-4 text-sm text-muted">
             Zoe Robin May, founder. Studio portrait supplied for this prototype.
@@ -20,8 +20,8 @@ export default function About() {
 
         <div>
           <p className="eyebrow">The coach</p>
-          <h2 className="display mt-4 text-5xl text-chocolate sm:text-6xl">Zoe Robin May</h2>
-          <p className="display-italic mt-3 text-2xl text-chocolate-soft">Made for your next chapter.</p>
+          <h1 className="display mt-4 text-5xl text-chocolate sm:text-6xl">Zoe Robin May</h1>
+          <p className="display-italic mt-3 text-2xl text-chocolate-soft">See what you’re capable of.</p>
           <div className="mt-6 space-y-4 text-muted">
             <p>
               Zoe is the founder of ZRM Coaching. She works with women who are capable in the rest of their life and want their training and health to feel just as held.
@@ -46,7 +46,7 @@ export default function About() {
             </ul>
           </div>
 
-          <h3 className="mt-10 font-serif text-2xl text-chocolate">How Zoe coaches</h3>
+          <h2 className="mt-10 font-serif text-2xl text-chocolate">How Zoe coaches</h2>
           <ul className="mt-4 grid gap-3 sm:grid-cols-2">
             {philosophy.map((item) => (
               <li key={item} className="rounded-2xl bg-cream-deep px-4 py-4 text-sm leading-relaxed text-chocolate">

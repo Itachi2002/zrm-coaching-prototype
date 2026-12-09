@@ -1,14 +1,14 @@
-import { trainingPoints } from '../content'
+import { pageUrl, trainingPoints } from '../content'
 
-export default function PersonalTraining({ onChoose }) {
+export default function PersonalTraining() {
   return (
     <section id="personal-training" tabIndex={-1} className="section-space bg-cream-deep">
       <div className="wrap grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
         <div>
           <p className="eyebrow">In person</p>
-          <h2 className="display mt-4 text-4xl text-chocolate sm:text-5xl lg:text-6xl">
-            Personal training, built around gym confidence.
-          </h2>
+          <h1 className="display mt-4 text-4xl text-chocolate sm:text-5xl lg:text-6xl">
+            Personal training for women
+          </h1>
           <p className="mt-6 text-muted">
             One-to-one sessions for women who want to feel capable in the gym: how to set up, how to move, and how to trust that they belong in the room.
           </p>
@@ -24,12 +24,8 @@ export default function PersonalTraining({ onChoose }) {
             Where in-person sessions are held is still to be confirmed. This prototype does not name a studio, a city, or a timetable.
           </p>
           <a
-            href="#start"
+            href={pageUrl('enquire/?interest=personal-training')}
             className="btn btn-dark mt-8"
-            onClick={(event) => {
-              event.preventDefault()
-              onChoose()
-            }}
           >
             Ask about personal training
           </a>
