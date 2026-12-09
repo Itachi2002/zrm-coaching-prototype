@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import About from './components/About'
 import BodyBeyond from './components/BodyBeyond'
 import Faq from './components/Faq'
@@ -9,66 +9,18 @@ import HowItWorks from './components/HowItWorks'
 import IntakeForm from './components/IntakeForm'
 import PersonalTraining from './components/PersonalTraining'
 import Problem from './components/Problem'
-
-function scrollToId(id) {
-  const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
-  document.getElementById(id)?.scrollIntoView({ behavior, block: 'start' })
-}
-
+import { pageUrl } from './content'
+const services = [ ['body-and-beyond/', 'Body & Beyond', 'Online fitness and nutrition coaching with ongoing accountability.'], ['personal-training/', 'Personal training', 'One-to-one guidance to build gym confidence.'], ['about/', 'Meet Zoë', 'Learn about the ZRM coaching approach.'], ['enquire/', 'Introductory consultation', 'Explore the next step with a demonstration enquiry.'] ]
+function ServiceLinks({page}) { return <section className="section-space bg-cream-deep"><div className="wrap"><h2 className="display text-4xl text-chocolate">{page === 'home' ? 'Find the right coaching for you' : 'Explore your next step'}</h2><div className="mt-8 grid gap-4 sm:grid-cols-2">{services.filter(([url]) => url !== `${page}/`).map(([url,title,desc]) => <a key={url} href={pageUrl(url)} className="rounded-2xl bg-paper p-6 text-chocolate ring-1 ring-chocolate/10 hover:underline"><h3 className="font-serif text-2xl">{title}</h3><p className="mt-2 text-sm text-muted">{desc}</p></a>)}</div></div></section> }
 export default function App() {
-  const [interest, setInterest] = useState('')
-  const [directed, setDirected] = useState(false)
-  const [journeyRequest, setJourneyRequest] = useState(0)
-
-  useEffect(() => {
-    function focusFromHash() {
-      const id = window.location.hash.replace('#', '')
-      if (!id) return
-      document.getElementById(id)?.focus({ preventScroll: true })
-    }
-
-    focusFromHash()
-    window.addEventListener('hashchange', focusFromHash)
-    return () => window.removeEventListener('hashchange', focusFromHash)
-  }, [])
-
-  function choosePath(value) {
-    setInterest(value)
-    setDirected(true)
-    setJourneyRequest((count) => count + 1)
-    if (window.location.hash !== '#start') {
-      window.history.pushState(null, '', '#start')
-    }
-    scrollToId('start')
-  }
-
-  function changeInterest(value) {
-    setInterest(value)
-    setDirected(false)
-  }
-
-  return (
-    <>
-      <a href="#main" className="skip-link">
-        Skip to content
-      </a>
-      <Header />
-      <main id="main">
-        <Hero />
-        <Problem />
-        <BodyBeyond onChoose={() => choosePath('body-beyond')} />
-        <PersonalTraining onChoose={() => choosePath('personal-training')} />
-        <About />
-        <HowItWorks />
-        <Faq />
-        <IntakeForm
-          interest={interest}
-          onInterestChange={changeInterest}
-          directed={directed}
-          requestId={journeyRequest}
-        />
-      </main>
-      <Footer />
-    </>
-  )
+  const page = document.documentElement.dataset.page || 'home'
+  const query = new URLSearchParams(window.location.search).get('interest')
+  const [interest,setInterest] = useState(['body-beyond','personal-training'].includes(query) ? query : '')
+  return <><a href="#main" className="skip-link">Skip to content</a><Header page={page}/><main id="main" className={page === 'home' ? '' : 'pt-28 sm:pt-32'}>
+  {page === 'home' && <><Hero/><Problem/></>}
+  {page === 'body-and-beyond' && <><BodyBeyond/><HowItWorks/><Faq/></>}
+  {page === 'personal-training' && <PersonalTraining/>}
+  {page === 'about' && <About/>}
+  {page === 'enquire' && <><IntakeForm interest={interest} onInterestChange={setInterest} directed={false} requestId={0}/><HowItWorks/></>}
+  <ServiceLinks page={page}/></main><Footer/></>
 }

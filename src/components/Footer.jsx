@@ -1,10 +1,9 @@
-import logo from '../assets/zrm-logo.jpg'
-import { navLinks, socials } from '../content'
+import logo from '../assets/zrm-logo-small.webp'
+import { navLinks, socials, pageUrl } from '../content'
 
 const footerLinks = [
-  { href: '#approach', label: 'The real gap' },
   ...navLinks,
-  { href: '#start', label: 'Start your journey' },
+  { href: pageUrl('enquire/'), label: 'Coaching enquiry' },
 ]
 
 export default function Footer() {
@@ -16,16 +15,16 @@ export default function Footer() {
             <img
               src={logo}
               alt="ZRM Coaching. Made for your next chapter."
-              width="1024"
-              height="1024"
+              width="320"
+              height="320" loading="lazy"
               className="h-full w-full scale-150 object-cover"
             />
           </div>
-          <p className="display-italic mt-5 text-xl text-blush">Made for your next chapter.</p>
+          <p className="display-italic mt-5 text-xl text-blush">See what you're capable of.</p>
         </div>
 
         <nav aria-label="Footer">
-          <p className="text-[0.68rem] font-medium uppercase tracking-[0.18em] text-cream/60">On this page</p>
+          <p className="text-[0.68rem] font-medium uppercase tracking-[0.18em] text-cream/60">Explore ZRM</p>
           <ul className="mt-4 space-y-2">
             {footerLinks.map((link) => (
               <li key={link.href}>

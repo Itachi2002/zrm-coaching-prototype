@@ -1,11 +1,10 @@
+export const pageUrl = (path = '') => `${import.meta.env.BASE_URL}${path}`
 export const navLinks = [
-  { href: '#body-beyond', id: 'body-beyond', label: 'Body & Beyond' },
-  { href: '#personal-training', id: 'personal-training', label: 'Personal Training' },
-  { href: '#about', id: 'about', label: 'About' },
-  { href: '#how-it-works', id: 'how-it-works', label: 'How it works' },
-  { href: '#faq', id: 'faq', label: 'FAQ' },
+  { href: pageUrl(), id: 'home', label: 'Home' },
+  { href: pageUrl('body-and-beyond/'), id: 'body-and-beyond', label: 'Body & Beyond' },
+  { href: pageUrl('personal-training/'), id: 'personal-training', label: 'Personal Training' },
+  { href: pageUrl('about/'), id: 'about', label: 'About Zoë' },
 ]
-
 export const supports = [
   { value: 'consistency', label: 'Staying consistent' },
   { value: 'gym-confidence', label: 'Feeling confident in the gym' },
@@ -115,6 +114,8 @@ export const steps = [
 ]
 
 export const faqs = [
+  { id: 'busy', question: 'Can online coaching fit around a busy schedule?', answer: ['Body & Beyond uses personalised plans and weekly check-ins to review what is realistic alongside work, study and other commitments. Changes can be discussed during coaching.'] },
+  { id: 'setbacks', question: 'What if I struggle to stay consistent?', answer: ['Weekly reflection and ongoing communication are designed to help you discuss setbacks and adjust your routine, rather than start from zero.'] },
   {
     id: 'duration',
     question: 'How long is the programme?',

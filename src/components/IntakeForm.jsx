@@ -134,12 +134,12 @@ export default function IntakeForm({ interest, onInterestChange, directed, reque
       <div className="wrap grid items-start gap-12 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:gap-16">
         <div>
           <p className="eyebrow">Enquiry</p>
-          <h2 className="display mt-4 text-4xl text-chocolate sm:text-5xl lg:text-6xl">Start your journey</h2>
+          <h1 className="display mt-4 text-4xl text-chocolate sm:text-5xl lg:text-6xl">Explore an introductory coaching consultation</h1>
           <p className="mt-5 text-muted">
             Tell Zoe a little about what you want support with. On the live service, this note is what she would read before inviting you to an intro call.
           </p>
           <p className="mt-5 rounded-2xl bg-paper px-5 py-4 text-sm leading-relaxed text-chocolate ring-1 ring-chocolate/10">
-            Academic prototype. This form checks your answers on this page only. It does not send, store, or share anything you type.
+            Academic prototype. Use fictional sample details only. This form checks your answers on this page only. It does not send, store, or share anything you type.
           </p>
         </div>
 
