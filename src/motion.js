@@ -14,7 +14,7 @@ export function useMotion() {
       cleanup()
       if (media.matches || !('IntersectionObserver' in window)) return
       targets = [...document.querySelectorAll('main .section-space :is(h1,h2,h3,.eyebrow,article,li,img,.motion-item), main .section-space .wrap > p, main .section-space .wrap > div > p, main .section-space .wrap > div > a')]
-        .filter(el => !el.closest('.intake-panel, article article') && !el.parentElement.closest('article,li') && !el.closest('details'))
+        .filter(el => !el.closest('.intake-panel, article article, [data-scroll-showcase]') && !el.parentElement.closest('article,li') && !el.closest('details'))
       document.documentElement.classList.add('motion-enabled')
       observer = new IntersectionObserver(entries => {
         entries.forEach(({target,isIntersecting}) => {
