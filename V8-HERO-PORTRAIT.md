@@ -1,0 +1,1 @@
+Original supplied WebP (1672 × 941) retained byte-for-byte. Hero uses full-resolution image on all screens. Removed hero zoom and scroll offset; desktop cover may crop on unusually tall viewports. Mobile displays complete image above text. Other motion effects retained.
