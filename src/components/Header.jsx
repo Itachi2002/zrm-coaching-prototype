@@ -128,7 +128,7 @@ export default function Header({ page = 'home' }) {
               </a>
             ))}
             <a href={pageUrl('enquire/')} className={solid ? 'btn btn-dark !min-h-11 px-4' : 'btn btn-light !min-h-11 px-4'}>
-              Explore coaching
+              Book a free intro call
             </a>
           </nav>
 
@@ -151,7 +151,7 @@ export default function Header({ page = 'home' }) {
           id={menuId}
           ref={menuRef}
           aria-label="Mobile"
-          className="min-h-0 flex-1 overflow-y-auto border-t border-chocolate/10 bg-cream text-chocolate lg:hidden"
+          className="motion-mobile-menu min-h-0 flex-1 overflow-y-auto border-t border-chocolate/10 bg-cream text-chocolate lg:hidden"
         >
           <div className="wrap flex flex-col py-4">
             {navLinks.map((link) => (
@@ -166,7 +166,7 @@ export default function Header({ page = 'home' }) {
               </a>
             ))}
             <a href={pageUrl('enquire/')} className="btn btn-dark mt-6" onClick={closeAndGo}>
-              Explore coaching
+              Book a free intro call
             </a>
           </div>
         </nav>
