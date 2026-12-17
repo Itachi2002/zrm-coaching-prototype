@@ -21,11 +21,12 @@ function CloseIcon() {
 export default function Header({ page = 'home' }) {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const [mobile, setMobile] = useState(() => window.matchMedia("(max-width: 1023px)").matches)
   const [active, setActive] = useState('')
   const buttonRef = useRef(null)
   const menuRef = useRef(null)
   const menuId = useId()
-  const solid = page !== 'home' || scrolled || open
+  const solid = mobile || page !== 'home' || scrolled || open
   const tone = solid ? 'dark' : 'light'
 
   useEffect(() => {
@@ -76,6 +77,7 @@ export default function Header({ page = 'home' }) {
   useEffect(() => {
     const media = window.matchMedia('(min-width: 1024px)')
     const onChange = () => {
+      setMobile(!media.matches)
       if (media.matches) setOpen(false)
     }
     media.addEventListener('change', onChange)
@@ -111,7 +113,7 @@ export default function Header({ page = 'home' }) {
             : 'bg-transparent text-cream'
         }`}
       >
-        <div className="wrap flex h-16 items-center justify-between gap-4 sm:h-[4.5rem]">
+        <div className="wrap zrm-nav-inner flex h-16 items-center justify-between gap-4 sm:h-[4.5rem]">
           <a href={pageUrl()} className="rounded-sm" onClick={closeAndGo}>
             <Wordmark tone={tone} />
           </a>
