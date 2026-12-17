@@ -100,7 +100,7 @@ export default function Header({ page = 'home' }) {
     <div className={`fixed inset-x-0 top-0 z-50 ${open ? 'flex h-[100svh] flex-col' : ''}`}>
       <div className="bg-sage-deep text-cream">
         <p className="wrap py-2 text-center text-[0.62rem] font-medium uppercase leading-snug tracking-[0.08em] sm:text-xs sm:tracking-[0.16em]">
-          Academic Prototype — Not accepting real applications
+          Studieprototype — geen echte aanmeldingen
         </p>
       </div>
 
@@ -116,7 +116,7 @@ export default function Header({ page = 'home' }) {
             <Wordmark tone={tone} />
           </a>
 
-          <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary">
+          <nav className="hidden items-center gap-7 lg:flex" aria-label="Hoofdnavigatie">
             {navLinks.map((link) => (
               <a
                 key={link.id}
@@ -128,7 +128,7 @@ export default function Header({ page = 'home' }) {
               </a>
             ))}
             <a href={pageUrl('enquire/')} className={solid ? 'btn btn-dark !min-h-11 px-4' : 'btn btn-light !min-h-11 px-4'}>
-              Book a free intro call
+              Plan een gratis kennismaking
             </a>
           </nav>
 
@@ -140,7 +140,7 @@ export default function Header({ page = 'home' }) {
             aria-controls={menuId}
             onClick={() => setOpen((value) => !value)}
           >
-            <span className="sr-only">{open ? 'Close menu' : 'Open menu'}</span>
+            <span className="sr-only">{open ? 'Menu sluiten' : 'Menu openen'}</span>
             {open ? <CloseIcon /> : <MenuIcon />}
           </button>
         </div>
@@ -150,7 +150,7 @@ export default function Header({ page = 'home' }) {
         <nav
           id={menuId}
           ref={menuRef}
-          aria-label="Mobile"
+          aria-label="Mobiele navigatie"
           className="motion-mobile-menu min-h-0 flex-1 overflow-y-auto border-t border-chocolate/10 bg-cream text-chocolate lg:hidden"
         >
           <div className="wrap flex flex-col py-4">
@@ -166,7 +166,7 @@ export default function Header({ page = 'home' }) {
               </a>
             ))}
             <a href={pageUrl('enquire/')} className="btn btn-dark mt-6" onClick={closeAndGo}>
-              Book a free intro call
+              Plan een gratis kennismaking
             </a>
           </div>
         </nav>

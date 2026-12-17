@@ -3,7 +3,7 @@ import { navLinks, socials, pageUrl } from '../content'
 
 const footerLinks = [
   ...navLinks,
-  { href: pageUrl('enquire/'), label: 'Coaching enquiry' },
+  { href: pageUrl('enquire/'), label: 'Start je traject' },
 ]
 
 export default function Footer() {
@@ -14,17 +14,17 @@ export default function Footer() {
           <div className="h-40 w-40 overflow-hidden rounded-[1.6rem] bg-sage">
             <img
               src={logo}
-              alt="ZRM Coaching. Made for your next chapter."
+              alt="ZRM Coaching. Voor jouw volgende hoofdstuk."
               width="320"
               height="320" loading="lazy"
               className="h-full w-full scale-150 object-cover"
             />
           </div>
-          <p className="display-italic mt-5 text-xl text-blush">See what you're capable of.</p>
+          <p className="display-italic mt-5 text-xl text-blush">Ontdek waartoe je in staat bent.</p>
         </div>
 
-        <nav aria-label="Footer">
-          <p className="text-[0.68rem] font-medium uppercase tracking-[0.18em] text-cream/60">Explore ZRM</p>
+        <nav aria-label="Voettekst">
+          <p className="text-[0.68rem] font-medium uppercase tracking-[0.18em] text-cream/60">Ontdek ZRM</p>
           <ul className="mt-4 space-y-2">
             {footerLinks.map((link) => (
               <li key={link.href}>
@@ -37,7 +37,7 @@ export default function Footer() {
         </nav>
 
         <div>
-          <p className="text-[0.68rem] font-medium uppercase tracking-[0.18em] text-cream/60">Find Zoe</p>
+          <p className="text-[0.68rem] font-medium uppercase tracking-[0.18em] text-cream/60">Volg Zoe</p>
           <ul className="mt-4 space-y-5">
             {socials.map((social) => (
               <li key={social.name}>
@@ -49,7 +49,7 @@ export default function Footer() {
                 >
                   <span className="font-medium group-hover:underline">{social.name}</span>
                   <span className="text-sm text-cream/70">{social.handle}</span>
-                  <span className="sr-only"> Opens in a new tab.</span>
+                  <span className="sr-only"> Opent in een nieuw tabblad.</span>
                 </a>
               </li>
             ))}
@@ -60,7 +60,7 @@ export default function Footer() {
       <div className="border-t border-cream/10">
         <div className="wrap flex flex-col gap-3 py-6 text-sm text-cream/70 sm:flex-row sm:items-center sm:justify-between">
           <p>© ZRM Coaching</p>
-          <a href="https://www.instagram.com/zoerobinmay/" className="underline underline-offset-4">Contact me on Instagram</a>
+          <a href="https://www.instagram.com/zoerobinmay/" className="underline underline-offset-4">Neem contact op via Instagram</a>
         </div>
       </div>
     </footer>

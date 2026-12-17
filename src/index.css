@@ -343,3 +343,16 @@
 .zrm-marquee{position:relative;}
 .marquee-toggle{position:absolute;right:.7rem;bottom:.25rem;font-size:.7rem;border:1px solid currentColor;border-radius:20px;padding:.2rem .65rem;background:#f6e5dc;cursor:pointer;}
 @media(prefers-reduced-motion:reduce){.marquee-toggle{display:none;}}
+
+/* V6 — understated editorial line icons and readable Dutch layout. */
+.zrm-icon{width:3.1rem;height:3.1rem;display:inline-flex;align-items:center;justify-content:center;flex:none;border-radius:1rem;background:#ead8cb;color:#864c3d;margin-bottom:.9rem;}
+.zrm-icon svg{width:1.55rem;height:1.55rem;}
+.zrm-icon.icon-on-dark{background:rgb(255 255 255 / .15);color:#fff3e9;}
+.zrm-icon.icon-choice{width:1.9rem;height:1.9rem;border-radius:.55rem;margin:0;background:#ead8cb;color:#864c3d;}
+.zrm-icon.icon-choice svg{width:1.05rem;height:1.05rem;}
+#approach .motion-item{min-height:10rem;}
+#top h1{max-width:15ch;font-size:clamp(2.9rem,5.3vw,5.3rem);}
+.intake-compact{max-width:29rem;}
+.intake-choice{padding:.58rem .7rem;}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){article .zrm-icon{transition:transform .35s var(--motion-ease),background .35s;}article:hover .zrm-icon{transform:translateY(-3px) rotate(-5deg);background:#ddbdac;}article:hover .zrm-icon.icon-on-dark{background:rgb(255 255 255 / .25);}}
+@media(max-width:640px){.intake-choice{font-size:.82rem;}#top h1{max-width:100%;}}
