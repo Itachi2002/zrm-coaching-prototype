@@ -372,3 +372,40 @@
   #top .hero-content { min-height:0; padding-top:calc(56.28vw + 1.5rem); }
   #top .hero-shade { background:linear-gradient(180deg,rgba(28,18,14,.22),transparent 35%,var(--color-cocoa)); height:56.28vw; }
 }
+
+/* V9 — mobile-first conversion, calm editorial composition. */
+.hero-mobile-cta,.journey-float{display:none;}
+.hero-desktop-form{min-width:0;justify-self:end;width:100%;max-width:29rem;}
+.journey-dialog{position:fixed;inset:auto 0 0;margin:0 auto;width:min(100%,36rem);max-width:100%;max-height:92dvh;padding:0;border:0;border-radius:1.6rem 1.6rem 0 0;background:var(--color-paper);color:var(--color-chocolate);overflow:auto;overscroll-behavior:contain;z-index:100;}
+.journey-dialog::backdrop{background:rgb(36 24 18 / .57);}
+.journey-sheet{padding:1.25rem 1.25rem max(1.25rem,env(safe-area-inset-bottom));}
+.journey-sheet-top{display:flex;align-items:center;justify-content:space-between;gap:1rem;}
+.journey-sheet-top h2{font-size:1.9rem;line-height:1.2;font-weight:400;letter-spacing:-.035em;}
+.journey-close{min-width:44px;height:44px;border-radius:50%;border:1px solid #dcd1c7;font-size:1.65rem;line-height:1;cursor:pointer;}
+.journey-intro{font-size:.95rem;color:var(--color-muted);margin:.65rem 0 1rem;}
+.journey-sheet .intake-panel{box-shadow:none;padding:0;border:0;border-radius:0;max-width:none;}
+@media(prefers-reduced-motion:no-preference){.journey-dialog[open]{animation:zrm-sheet-in .35s var(--motion-ease) both;}}
+@keyframes zrm-sheet-in{from{transform:translateY(25px);opacity:0;}to{transform:none;opacity:1;}}
+@media(max-width:1023px){
+ #top .hero-desktop-form,#top .hero-desktop-cta{display:none;}
+ #top .hero-mobile-cta{display:inline-flex;margin-top:1.25rem;}
+ #top > .hero-portrait{position:relative;display:block;width:100%;height:auto;aspect-ratio:1672/941;object-fit:contain;}
+ #top .hero-shade{height:56.28vw;background:linear-gradient(180deg,rgba(28,18,14,.44),transparent 38%,transparent 80%,var(--color-cocoa));pointer-events:none;}
+ #top .hero-content{display:block;min-height:0;padding:1.4rem 0 2.4rem;}
+ #top h1{font-size:clamp(2.5rem,7.8vw,4.2rem);line-height:1.12;max-width:17ch;margin-top:.7rem;}
+ #top .hero-description{font-size:1rem;line-height:1.5;margin-top:1rem;}
+ #top .hero-motto{font-size:.9rem;margin-top:.7rem;}
+ #top .hero-signature{font-size:1rem;margin-top:.8rem;}
+ .journey-float{display:flex;align-items:center;gap:.65rem;position:fixed;right:1rem;bottom:max(1rem,env(safe-area-inset-bottom));z-index:40;background:var(--color-chocolate);color:var(--color-cream);border:1px solid #e7d3cb;border-radius:1.2rem;padding:.65rem .95rem;text-align:left;box-shadow:0 6px 24px #24181233;cursor:pointer;}
+ .journey-float strong,.journey-float small{display:block;line-height:1.35;}.journey-float strong{font-size:.9rem;font-weight:500;}.journey-float small{font-size:.72rem;color:var(--color-blush);}.journey-float-icon{background:var(--color-blush);color:var(--color-chocolate);width:2rem;height:2rem;display:grid;place-items:center;border-radius:50%;}
+ body:has(.journey-float){padding-bottom:5rem;}
+ body:has(.motion-mobile-menu) .journey-float{display:none;}
+ .section-space{padding-block:3rem;}
+ .zrm-marquee{padding:.65rem 0;}.zrm-marquee-group{font-size:1.1rem;}
+ main .section-space article{padding:1rem;}
+ #approach .motion-item{min-height:0;display:flex;align-items:center;gap:.8rem;}#approach .motion-item .zrm-icon{margin:0;width:2.4rem;height:2.4rem;}#approach .motion-item p{margin:0;font-size:1rem;line-height:1.4;}
+ .motion-enabled .motion-visible{animation-duration:.65s;}.motion-enabled :is(h1,h2).motion-visible{animation-duration:.7s;}
+}
+@media(max-width:600px){#top > .hero-portrait{margin-top:5.7rem;}#top .hero-shade{top:5.7rem;}#top .hero-content{padding-top:.8rem;}main .section-space .display{font-size:clamp(2rem,7.7vw,2.9rem);line-height:1.18;}main .section-space .wrap{gap:1.5rem;}main .section-space .wrap>img{max-height:340px;object-position:center 35%;}}
+@media (min-width:601px) and (max-width:1023px){#top > .hero-portrait{margin-top:6rem;}#top .hero-shade{top:6rem;}}
+@media(max-width:1023px){#top .hero-signature{margin-bottom:0;}body:has(.journey-float) footer{padding-bottom:1rem;}}
