@@ -6,6 +6,10 @@ This is not a live service. The intake form does not send, store, or share anyth
 
 A bar at the top of every screen reads: **Academic Prototype — Not accepting real applications**.
 
+## V3 client feedback
+
+See `V3-CLIENT-FEEDBACK.md` for the changes, pending client assets and testing checklist.
+
 ## Stack
 
 - React
@@ -14,7 +18,7 @@ A bar at the top of every screen reads: **Academic Prototype — Not accepting r
 
 ## Run it locally
 
-Requirements: Node.js 20 or newer.
+Requirements: Node.js 22 (recommended; matches GitHub Actions).
 
 ```bash
 npm install

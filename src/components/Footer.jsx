@@ -49,9 +49,6 @@ export default function Footer() {
                 >
                   <span className="font-medium group-hover:underline">{social.name}</span>
                   <span className="text-sm text-cream/70">{social.handle}</span>
-                  <span className="mt-2 inline-flex w-fit rounded-full border border-cream/25 px-2.5 py-1 text-[0.65rem] uppercase tracking-[0.14em] text-cream/75">
-                    Prototype link · not verified
-                  </span>
                   <span className="sr-only"> Opens in a new tab.</span>
                 </a>
               </li>
@@ -62,8 +59,8 @@ export default function Footer() {
 
       <div className="border-t border-cream/10">
         <div className="wrap flex flex-col gap-3 py-6 text-sm text-cream/70 sm:flex-row sm:items-center sm:justify-between">
-          <p>Academic Prototype — Not accepting real applications</p>
-          <p>Built for usability testing. Not a checkout, a booking system, or a live enquiry form.</p>
+          <p>© ZRM Coaching</p>
+          <a href="https://www.instagram.com/zoerobinmay/" className="underline underline-offset-4">Contact me on Instagram</a>
         </div>
       </div>
     </footer>
