@@ -327,7 +327,7 @@
 @keyframes zrm-image{from{opacity:0;transform:translateY(32px) scale(.96);clip-path:inset(0 0 14% 0 round 2rem);}to{opacity:1;transform:none;clip-path:inset(0 round 2rem);}}
 @media(prefers-reduced-motion:no-preference){
  .zrm-marquee-track{animation:zrm-marquee 30s linear infinite;}
- .zrm-marquee:hover .zrm-marquee-track{animation-play-state:paused;}
+ .zrm-marquee:hover .zrm-marquee-track,.zrm-marquee:focus .zrm-marquee-track{animation-play-state:paused;}
  #top>img{animation:none;transform:translate3d(0,var(--hero-offset,0px),0) scale(1.12);transform-origin:center center;}
  .motion-enabled .motion-pending{opacity:0;transform:translateY(48px);}
  .motion-enabled .motion-visible{animation:zrm-reveal 1.05s var(--motion-ease) var(--motion-delay,0ms) both;transition:box-shadow .3s,translate .3s;}
@@ -341,8 +341,6 @@
 @media(prefers-reduced-motion:reduce){.zrm-marquee-track{animation:none;}.zrm-marquee-group{white-space:normal;flex-wrap:wrap;font-size:1rem;}.zrm-marquee-track{width:auto;}.zrm-marquee-group[aria-hidden]{display:none;}}
 
 .zrm-marquee{position:relative;}
-.marquee-toggle{position:absolute;right:.7rem;bottom:.25rem;font-size:.7rem;border:1px solid currentColor;border-radius:20px;padding:.2rem .65rem;background:#f6e5dc;cursor:pointer;}
-@media(prefers-reduced-motion:reduce){.marquee-toggle{display:none;}}
 
 /* V6 — understated editorial line icons and readable Dutch layout. */
 .zrm-icon{width:3.1rem;height:3.1rem;display:inline-flex;align-items:center;justify-content:center;flex:none;border-radius:1rem;background:#ead8cb;color:#864c3d;margin-bottom:.9rem;}
