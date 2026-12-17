@@ -60,7 +60,7 @@ export default function Footer() {
       <div className="border-t border-cream/10">
         <div className="wrap flex flex-col gap-3 py-6 text-sm text-cream/70 sm:flex-row sm:items-center sm:justify-between">
           <p>© ZRM Coaching</p>
-          <a href="https://www.instagram.com/zoerobinmay/" className="underline underline-offset-4">Neem contact op via Instagram</a>
+          <a href="https://www.instagram.com/zoerobinmay/" className="underline underline-offset-4">Stel Zoe je vraag via Instagram</a>
         </div>
       </div>
     </footer>

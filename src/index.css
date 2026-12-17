@@ -409,3 +409,17 @@
 @media(max-width:600px){#top > .hero-portrait{margin-top:5.7rem;}#top .hero-shade{top:5.7rem;}#top .hero-content{padding-top:.8rem;}main .section-space .display{font-size:clamp(2rem,7.7vw,2.9rem);line-height:1.18;}main .section-space .wrap{gap:1.5rem;}main .section-space .wrap>img{max-height:340px;object-position:center 35%;}}
 @media (min-width:601px) and (max-width:1023px){#top > .hero-portrait{margin-top:6rem;}#top .hero-shade{top:6rem;}}
 @media(max-width:1023px){#top .hero-signature{margin-bottom:0;}body:has(.journey-float) footer{padding-bottom:1rem;}}
+
+/* V10 – persona-led conversion, no decorative arrows or intrusive popups. */
+.hero-reassurance{font-size:.82rem;margin-top:.65rem;color:var(--color-cream);opacity:.88;}
+.journey-float{max-width:calc(100vw - 2rem);padding:.8rem 1.15rem;border-radius:1rem;}
+.journey-float strong{font-size:.93rem;letter-spacing:0;}
+.journey-contact{font-size:.85rem;line-height:1.55;margin-top:1rem;color:var(--color-muted);}
+.journey-contact a,.persona-contact{text-decoration:underline;text-underline-offset:4px;}
+.persona-invitation{background:var(--color-cream-deep);}
+.persona-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1.6rem;}
+.persona-grid article{padding:1.35rem;border-radius:1rem;background:var(--color-paper);}
+.persona-grid h3{font-size:1.2rem;font-weight:500;line-height:1.3;}
+.persona-grid p{margin-top:.5rem;color:var(--color-muted);font-size:.95rem;line-height:1.5;}
+.persona-contact{display:inline-block;margin-top:.85rem;font-size:.9rem;}
+@media(max-width:767px){.persona-grid{grid-template-columns:1fr;gap:.65rem;}.persona-grid article{padding:1rem;}.journey-float{bottom:calc(max(1rem,env(safe-area-inset-bottom)));}}
